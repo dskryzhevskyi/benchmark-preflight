@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/BenchmarkPreflight/BenchmarkPreflight.csproj" />
+  <Project Path="tests/BenchmarkPreflight.Tests/BenchmarkPreflight.Tests.csproj" />
+</Solution>
