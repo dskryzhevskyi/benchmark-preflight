@@ -20,7 +20,9 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
-          cache: true
+
+      - name: Restore
+        run: dotnet restore BenchmarkPreflight.slnx
 
       - name: Build
         run: dotnet build src/BenchmarkPreflight -c Release --no-restore
