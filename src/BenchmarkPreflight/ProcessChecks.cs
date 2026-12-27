@@ -43,8 +43,8 @@ internal static class ProcessChecks
         {
             var found = after.Where(p => Matches(p.Name, names)).Select(p => p.Name)
                 .Distinct(StringComparer.OrdinalIgnoreCase).Order().ToArray();
-            return found.Length == 0 ? new(label, Status.Pass, "No listed process at the final sample.")
-                : new(label, Status.Review, $"{string.Join(", ", found)}. {hint}");
+            return found.Length == 0 ? new(label, Status.Ok, "No listed process at the final sample.")
+                : new(label, Status.ReviewRequired, $"{string.Join(", ", found)}. {hint}");
         }
 
         yield return Presence("Browser", "Check background tabs.", "chrome", "msedge", "firefox", "brave", "opera", "vivaldi", "arc", "zen");
@@ -65,11 +65,11 @@ internal static class ProcessChecks
         {
             if (!initial.Remove(app.Id, out var old) || old.Name != app.Name ||
                 old.CpuSeconds is not double start || app.CpuSeconds is not double end || end < start)
-                return new(label, Status.Unknown, "Process changed or CPU time unavailable.");
+                return new(label, Status.Indeterminate, "Process changed or CPU time unavailable.");
             total += end - start;
         }
-        if (initial.Count > 0) return new(label, Status.Unknown, "Process exited during sampling.");
+        if (initial.Count > 0) return new(label, Status.Indeterminate, "Process exited during sampling.");
         double cpu = 100 * total / seconds;
-        return new(label, cpu >= 5 ? Status.Review : Status.Pass, $"Known processes used {cpu:F1}% of one logical CPU.");
+        return new(label, cpu >= 5 ? Status.ReviewRequired : Status.Ok, $"Known processes used {cpu:F1}% of one logical CPU.");
     }
 }

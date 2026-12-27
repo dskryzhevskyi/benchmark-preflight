@@ -14,51 +14,51 @@ public class PreflightTests
 
     [Fact]
     public void MissingCpuReadingIsNotAPass() =>
-        Assert.Equal(Status.Unknown, Checks.Cpu(null, null, new()).Status);
+        Assert.Equal(Status.Indeterminate, Checks.Cpu(null, null, new()).Status);
 
     [Fact]
     public void AShortSpikeNeedsReview() =>
-        Assert.Equal(Status.Review, Checks.Cpu(2, 20, new()).Status);
+        Assert.Equal(Status.ReviewRequired, Checks.Cpu(2, 20, new()).Status);
 
     [Fact]
     public void SustainedLoadRequiresWaiting() =>
-        Assert.Equal(Status.Wait, Checks.Cpu(6, 9, new()).Status);
+        Assert.Equal(Status.Defer, Checks.Cpu(6, 9, new()).Status);
 
     [Fact]
     public void LimitsAreInclusive() =>
-        Assert.Equal(Status.Pass, Checks.Cpu(5, 15, new()).Status);
+        Assert.Equal(Status.Ok, Checks.Cpu(5, 15, new()).Status);
 
     [Fact]
     public void TemporaryBatteryUseIsDetected() =>
-        Assert.Equal(Status.Wait, Checks.Power([true, false, true]).Status);
+        Assert.Equal(Status.Defer, Checks.Power([true, false, true]).Status);
 
     [Fact]
     public void UnknownPowerModeNeedsReview() =>
-        Assert.Equal(Status.Unknown, Checks.Mode(null).Status);
+        Assert.Equal(Status.Indeterminate, Checks.Mode(null).Status);
 
     [Fact]
     public void InputTickWrapStillCountsAsActivity() =>
-        Assert.Equal(Status.Review, Checks.Input(uint.MaxValue, 1).Status);
+        Assert.Equal(Status.ReviewRequired, Checks.Input(uint.MaxValue, 1).Status);
 
     [Fact]
     public void RunningClientDoesNotProveSynchronization()
     {
         var items = ProcessChecks.Compare([], [new App(1, "OneDrive", null)], 15);
-        Assert.Equal(Status.Review, items.Single(c => c.Name == "OneDrive").Status);
+        Assert.Equal(Status.ReviewRequired, items.Single(c => c.Name == "OneDrive").Status);
     }
 
     [Fact]
     public void DefenderCpuUsesOneCoreAsDenominator()
     {
         var items = ProcessChecks.Compare([new(1,"MsMpEng",10)], [new(1,"MsMpEng",11)], 10);
-        Assert.Equal(Status.Review, items.Single(c => c.Name == "Defender").Status);
+        Assert.Equal(Status.ReviewRequired, items.Single(c => c.Name == "Defender").Status);
     }
 
     [Fact]
     public void ExitedUpdaterIsUnknown()
     {
         var items = ProcessChecks.Compare([new(5,"TiWorker",1)], [], 10);
-        Assert.Equal(Status.Unknown, items.Single(c => c.Name == "Windows Update").Status);
+        Assert.Equal(Status.Indeterminate, items.Single(c => c.Name == "Windows Update").Status);
     }
 
     [Theory]
