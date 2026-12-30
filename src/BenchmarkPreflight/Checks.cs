@@ -1,7 +1,15 @@
 namespace BenchmarkPreflight;
 
-internal enum Status { Ok, ReviewRequired, Defer, Indeterminate }
+internal enum Status
+{
+    Ok,
+    ReviewRequired,
+    Defer,
+    Indeterminate
+}
+
 internal record Check(string Name, Status Status, string Detail);
+
 internal readonly record struct CpuTime(long Idle, long Total)
 {
     // GetSystemTimes includes idle ticks in kernel time.
@@ -19,7 +27,8 @@ internal static class Checks
     internal static Check Power(bool?[] readings)
     {
         if (readings.Contains(false)) return new("Power", Status.Defer, "Battery use detected. Connect AC and repeat.");
-        if (readings.Length == 0 || readings.Contains(null)) return new("Power", Status.Indeterminate, "AC status unavailable.");
+        if (readings.Length == 0 || readings.Contains(null))
+            return new("Power", Status.Indeterminate, "AC status unavailable.");
         return new("Power", Status.Ok, "AC connected at every sample.");
     }
 
@@ -37,7 +46,8 @@ internal static class Checks
 
     internal static Check Cpu(double? mean, double? peak, Options limits)
     {
-        if (mean == null || peak == null) return new("CPU", Status.Indeterminate, "Missing or inconsistent CPU sample.");
+        if (mean == null || peak == null)
+            return new("CPU", Status.Indeterminate, "Missing or inconsistent CPU sample.");
         var state = mean > limits.MaxCpu ? Status.Defer : peak > limits.MaxPeak ? Status.ReviewRequired : Status.Ok;
         return new("CPU", state, $"Mean {mean:F1}%, peak {peak:F1}% (limits {limits.MaxCpu}% and {limits.MaxPeak}%).");
     }

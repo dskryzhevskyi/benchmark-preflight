@@ -17,4 +17,8 @@
     <InternalsVisibleTo Include="BenchmarkPreflight.Tests" />
     <None Include="../../README.md" Pack="true" PackagePath="/" />
   </ItemGroup>
+  <ItemGroup>
+    <None Remove="process-groups.json" />
+    <Content Include="process-groups.json" />
+  </ItemGroup>
 </Project>

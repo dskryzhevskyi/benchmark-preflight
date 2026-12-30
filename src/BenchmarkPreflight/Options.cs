@@ -2,8 +2,13 @@ using System.Globalization;
 
 namespace BenchmarkPreflight;
 
-internal sealed record Options(int Duration = 15, double MaxCpu = 5, double MaxPeak = 15,
-    bool Json = false, bool Strict = false)
+internal sealed record Options(
+    int Duration = 15,
+    double MaxCpu = 5,
+    double MaxPeak = 15,
+    bool Json = false,
+    bool Strict = false,
+    string? Config = null)
 {
     internal static Options Parse(string[] args)
     {
@@ -22,6 +27,7 @@ internal sealed record Options(int Duration = 15, double MaxCpu = 5, double MaxP
                 "--duration" => options with { Duration = int.Parse(Next(), CultureInfo.InvariantCulture) },
                 "--max-cpu" => options with { MaxCpu = double.Parse(Next(), NumberStyles.Float, CultureInfo.InvariantCulture) },
                 "--max-peak" => options with { MaxPeak = double.Parse(Next(), NumberStyles.Float, CultureInfo.InvariantCulture) },
+                "--config" => options with { Config = Next() },
                 _ => throw new ArgumentException($"Unknown option: {flag}")
             };
         }

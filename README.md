@@ -11,41 +11,42 @@ A read-only Windows CLI tool written in .NET 10 to check system readiness and en
 
 Download `BenchmarkPreflight.<version>.nupkg` from the [GitHub Releases](https://github.com/dskryzhevskyi/benchmark-preflight/releases) page into a local folder, then install it as a global .NET tool:
 
-```powershell
+~~~powershell
 dotnet tool install --global BenchmarkPreflight --add-source <path-to-folder>
-```
+~~~
 
 Verify the installation:
 
-```powershell
-benchmark-preflight --version
-```
+~~~powershell
+benchmark-preflight --help
+~~~
 
 To uninstall:
 
-```powershell
+~~~powershell
 dotnet tool uninstall --global BenchmarkPreflight
-```
+~~~
 
 ## Usage
 
-```powershell
+~~~powershell
 benchmark-preflight --help
-```
+benchmark-preflight check --duration 15 --config path\to\process-groups.json
+~~~
 
-All checks are read-only and do not modify system settings.
+By default, process groups are loaded from `process-groups.json` next to the executable (or from `--config` if specified). All checks are read-only and do not modify system settings.
 
 ## Building from Source
 
 Prerequisites: [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
 
-```powershell
-git clone [https://github.com/dskryzhevskyi/benchmark-preflight.git](https://github.com/dskryzhevskyi/benchmark-preflight.git)
+~~~powershell
+git clone https://github.com/dskryzhevskyi/benchmark-preflight.git
 cd benchmark-preflight
 dotnet restore BenchmarkPreflight.slnx
 dotnet build BenchmarkPreflight.slnx -c Release --no-restore
 dotnet test tests/BenchmarkPreflight.Tests -c Release --no-build
-```
+~~~
 
 ## Security
 

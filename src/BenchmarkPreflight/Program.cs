@@ -10,7 +10,7 @@ if (args.Length == 0 || args[0] is "--help" or "-h")
 {
     Console.WriteLine("""
                       Benchmark Preflight 0.1.0 | Windows
-                      benchmark-preflight check [--duration 15] [--max-cpu 5] [--max-peak 15] [--strict] [--json]
+                      benchmark-preflight check [--duration 15] [--max-cpu 5] [--max-peak 15] [--strict] [--json] [--config path]
                       Exit codes: 0 pass, 1 review, 2 wait, 3 error. Strict promotes review and unknown to exit 2.
                       """);
     return 0;
@@ -21,6 +21,10 @@ try
     var options = Options.Parse(args);
     if (!OperatingSystem.IsWindows())
         throw new PlatformNotSupportedException("Windows is required for live sampling.");
+
+    var configPath = options.Config ?? Path.Combine(AppContext.BaseDirectory, "process-groups.json");
+    var groups = ProcessChecks.LoadGroups(configPath);
+
     if (!options.Json)
         Console.Error.WriteLine($"Sampling for {options.Duration} s. Leave the keyboard and mouse idle.");
 
@@ -52,7 +56,7 @@ try
     Check[] checks =
     [
         Checks.Power(power), Checks.Mode(WindowsApi.AcMode()), Checks.Cpu(mean, peak, options),
-        Checks.Input(startInput, endInput), .. ProcessChecks.Compare(before, after, seconds)
+        Checks.Input(startInput, endInput), .. ProcessChecks.Compare(before, after, seconds, groups)
     ];
     int exit = Checks.ExitCode(checks, options.Strict);
     const string manual =

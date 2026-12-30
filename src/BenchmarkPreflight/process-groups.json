@@ -1,0 +1,32 @@
+﻿[
+  {
+    "label": "Browser",
+    "hint": "Check background tabs.",
+    "processes": ["chrome", "msedge", "firefox", "brave", "opera", "vivaldi", "arc", "zen"]
+  },
+  {
+    "label": "IDE",
+    "hint": "Check indexing and builds.",
+    "processes": ["devenv", "rider64", "rider", "JetBrains.Rider", "Code", "Code - Insiders"]
+  },
+  {
+    "label": "Docker/WSL",
+    "hint": "Check containers and VMs.",
+    "processes": ["Docker Desktop", "com.docker.backend", "vmmemWSL", "vmmem", "wslhost", "wsl"]
+  },
+  {
+    "label": "OneDrive",
+    "hint": "Confirm sync status in the tray.",
+    "processes": ["OneDrive"]
+  },
+  {
+    "label": "Diagnostics",
+    "hint": "Check for attached tools.",
+    "processes": ["WinDbg", "WinDbgX", "vsdbg", "vsdebugconsole", "msvsmon", "dotnet-trace", "PerfView", "dotTrace"]
+  },
+  {
+    "label": "Benchmarks",
+    "hint": "Check for another run. A dotnet host may be unrelated.",
+    "processes": ["Net10", "Net11", "Net11C14", "EndpointMatching", "Runner", "dotnet"]
+  }
+]
